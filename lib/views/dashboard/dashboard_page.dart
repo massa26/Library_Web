@@ -53,7 +53,8 @@ class DashboardPage extends StatelessWidget {
                             (constraints.maxWidth -
                                 crossAxisSpacing * (columns - 1)) /
                             columns;
-                        final minCardHeight = cardWidth / (isMobile ? 2.2 : 1.23);
+                        final minCardHeight =
+                            cardWidth / (isMobile ? 2.2 : 1.23);
 
                         final cards = <Widget>[
                           _TaskCard(
@@ -70,21 +71,27 @@ class DashboardPage extends StatelessWidget {
                             title: 'Add New Book',
                             description: 'Add a new book to the library',
                             minHeight: minCardHeight,
-                            onTap: () => _showComingSoon(context),
+                            onTap: () {
+                              Navigator.pushNamed(context, AppRoutes.addBook);
+                            },
                           ),
                           _TaskCard(
                             icon: Icons.assignment_turned_in_rounded,
                             title: 'Borrowing Orders',
                             description: 'Manage orders, status & payments',
                             minHeight: minCardHeight,
-                            onTap: () => _showComingSoon(context),
+                            onTap: () {
+                              Navigator.pushNamed(context, AppRoutes.orders);
+                            },
                           ),
                           _TaskCard(
                             icon: Icons.bar_chart_rounded,
                             title: 'Reports',
                             description: 'View borrowed books & orders reports',
                             minHeight: minCardHeight,
-                            onTap: () => _showComingSoon(context),
+                            onTap: () {
+                              Navigator.pushNamed(context, AppRoutes.reports);
+                            },
                           ),
                         ];
 
@@ -92,10 +99,12 @@ class DashboardPage extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             for (var i = 0; i < cards.length; i += columns) ...[
-                              if (i > 0) const SizedBox(height: mainAxisSpacing),
+                              if (i > 0)
+                                const SizedBox(height: mainAxisSpacing),
                               IntrinsicHeight(
                                 child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     for (var j = i; j < i + columns; j++) ...[
                                       if (j > i)
@@ -116,15 +125,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('This page is coming soon!'),
-        duration: Duration(seconds: 2),
       ),
     );
   }

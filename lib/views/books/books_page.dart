@@ -1,3 +1,4 @@
+import 'package:library_web/core/routes/app_routes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -13,7 +14,7 @@ class BooksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => BooksCubit(), child: const _BooksView());
+    return const _BooksView();
   }
 }
 
@@ -65,11 +66,7 @@ class _BooksView extends StatelessWidget {
           ),
           ElevatedButton.icon(
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Add New Book page is coming soon!'),
-                ),
-              );
+              Navigator.pushNamed(context, AppRoutes.addBook);
             },
             icon: const Icon(Icons.add, size: 18),
             label: const Text('Add New Book'),
@@ -178,7 +175,7 @@ class _BooksView extends StatelessWidget {
                 DataColumn(label: Text('PRICE')),
                 DataColumn(label: Text('ACTIONS')),
               ],
-              rows: books.map(_buildBookRow).toList(),
+              rows: books.map((book) => _buildBookRow(context, book)).toList(),
             ),
           ),
         );
@@ -186,7 +183,7 @@ class _BooksView extends StatelessWidget {
     );
   }
 
-  DataRow _buildBookRow(Book book) {
+  DataRow _buildBookRow(BuildContext context, Book book) {
     return DataRow(
       cells: [
         DataCell(_bookText(book.name, bold: true)),
@@ -194,7 +191,7 @@ class _BooksView extends StatelessWidget {
         DataCell(_buildCategoryBadge(book.category)),
         DataCell(_bookText('${book.stock}')),
         DataCell(_bookText('${book.borrowed}')),
-        DataCell(_bookText('${book.price.toStringAsFixed(2)}')),
+        DataCell(_bookText(book.price.toStringAsFixed(2))),
         DataCell(
           Row(
             mainAxisSize: MainAxisSize.min,
@@ -202,7 +199,11 @@ class _BooksView extends StatelessWidget {
               IconButton(
                 tooltip: 'View details',
                 onPressed: () {
-                  // Book details page will be connected later.
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.bookDetails,
+                    arguments: book,
+                  );
                 },
                 icon: const Icon(
                   Icons.visibility_outlined,
@@ -213,7 +214,12 @@ class _BooksView extends StatelessWidget {
               IconButton(
                 tooltip: 'Edit book',
                 onPressed: () {
-                  // Edit book page will be connected later.
+                  debugPrint('EDIT BUTTON CLICKED');
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.editBook,
+                    arguments: book,
+                  );
                 },
                 icon: const Icon(
                   Icons.edit_outlined,

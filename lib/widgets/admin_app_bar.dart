@@ -62,7 +62,9 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
       _NavItem(
         title: 'Orders',
         isSelected: activePage == 'Orders',
-        onTap: () => _showMessage(context),
+        onTap: () {
+          Navigator.pushNamed(context, AppRoutes.orders);
+        },
       ),
       const SizedBox(width: 20),
       _buildNotificationButton(context),
@@ -94,8 +96,12 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
         onSelected: (value) {
           if (value == _logoutValue) {
             Navigator.pushReplacementNamed(context, AppRoutes.login);
-          } else {
-            _showMessage(context);
+          } else if (value == 'Orders') {
+            Navigator.pushNamed(context, AppRoutes.orders);
+          } else if (value == 'Books') {
+            Navigator.pushNamed(context, AppRoutes.books);
+          } else if (value == 'Home') {
+            Navigator.pushNamed(context, AppRoutes.dashboard);
           }
         },
         itemBuilder: (context) => [
