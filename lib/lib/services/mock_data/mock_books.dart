@@ -1,4 +1,6 @@
-import '../../models/book_model.dart';
+
+
+import 'package:library_web/models/book_model.dart';
 
 class MockBooks {
   MockBooks._();

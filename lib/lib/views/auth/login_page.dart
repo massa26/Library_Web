@@ -1,21 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/routes/app_routes.dart';
+import '../../core/utils/responsive.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isTiny = Responsive.isTiny(context);
+
     return Scaffold(
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(isTiny ? 16 : 24),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Card(
               child: Padding(
-                padding: const EdgeInsets.all(32),
+                padding: EdgeInsets.all(isTiny ? 24 : 32),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
