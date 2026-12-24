@@ -1,6 +1,6 @@
-
-import 'package:library_web/core/constants/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../constants/app_colors.dart';
 
 class AppTheme {
   AppTheme._();

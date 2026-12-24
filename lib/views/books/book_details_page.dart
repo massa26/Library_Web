@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:library_web/core/constants/app_colors.dart';
 import 'package:library_web/core/routes/app_routes.dart';
-//import 'package:library_web/core/routes/app_routes.dart';
 import 'package:library_web/models/book_model.dart';
 import 'package:library_web/widgets/admin_app_bar.dart';
+import 'package:library_web/widgets/books/book_info_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookDetailsPage extends StatelessWidget {
@@ -101,6 +101,7 @@ class BookDetailsPage extends StatelessWidget {
         image = Image.memory(
           base64Decode(book.coverImage!),
           fit: BoxFit.cover,
+          cacheWidth: 300,
           errorBuilder: (context, error, stackTrace) {
             return _buildCoverPlaceholder();
           },
@@ -128,8 +129,32 @@ class BookDetailsPage extends StatelessWidget {
   Widget _buildCoverPlaceholder() {
     return Container(
       color: AppColors.primary,
+      padding: const EdgeInsets.all(10),
       alignment: Alignment.center,
-      child: const Icon(Icons.menu_book, size: 55, color: Colors.white),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.menu_book, size: 28, color: Colors.white),
+          const SizedBox(height: 12),
+          Text(
+            book.name,
+            textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            book.author,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white70, fontSize: 9),
+          ),
+          const SizedBox(height: 14),
+          Container(height: 1, width: double.infinity, color: Colors.white54),
+        ],
+      ),
     );
   }
 
@@ -175,15 +200,15 @@ class BookDetailsPage extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _buildInfoItem(
-                'Price',
-                '\$${book.price.toStringAsFixed(2)}',
+              child: BookInfoItem(
+                title: 'Price',
+                value: '\$${book.price.toStringAsFixed(2)}',
               ),
             ),
             Expanded(
-              child: _buildInfoItem(
-                'Available Stock',
-                '${book.stock} copies available',
+              child: BookInfoItem(
+                title: 'Available Stock',
+                value: '${book.stock} copies available',
               ),
             ),
           ],
@@ -218,24 +243,5 @@ class BookDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoItem(String title, String value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
-        ),
-      ],
-    );
-  }
+
 }

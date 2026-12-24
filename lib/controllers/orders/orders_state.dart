@@ -27,12 +27,9 @@ class OrdersState {
   }
 
   BorrowingOrder? get selectedOrder {
-    for (final order in orders) {
-      if (order.id == selectedOrderId) {
-        return order;
-      }
+    for (final order in filteredOrders) {
+      if (order.id == selectedOrderId) return order;
     }
-
     return null;
   }
 

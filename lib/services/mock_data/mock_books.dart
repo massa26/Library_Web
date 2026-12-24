@@ -25,7 +25,7 @@ class MockBooks {
       borrowed: 1,
       price: 39.99,
       description:
-          'A gripping thriller following Harvard symbologist Robert Langdon.',
+          'A gripping 2003 thriller by Dan Brown following Harvard symbologist Robert Langdon and cryptologist Sophie Neveu as they unravel clues hidden in art and history after a murder at the Louvre, uncovering a centuries-old secret.',
     ),
     Book(
       id: 3,

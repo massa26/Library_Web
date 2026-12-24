@@ -13,7 +13,6 @@ class KitabiApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint('REGISTERED ROUTES: ${AppPages.routes.keys}');
     return BlocProvider(
       create: (_) => BooksCubit(),
       child: MaterialApp(

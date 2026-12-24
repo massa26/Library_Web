@@ -11,7 +11,7 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
   static const String _logoutValue = 'Logout';
 
   @override
-  Size get preferredSize => const Size.fromHeight(55);
+  Size get preferredSize => const Size.fromHeight(44);
 
   @override
   Widget build(BuildContext context) {
@@ -52,19 +52,17 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
       _NavItem(
         title: 'Home',
         isSelected: activePage == 'Home',
-        onTap: () => _showMessage(context),
+        onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.dashboard),
       ),
       _NavItem(
         title: 'Books',
         isSelected: activePage == 'Books',
-        onTap: () => _showMessage(context),
+        onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.books),
       ),
       _NavItem(
         title: 'Orders',
         isSelected: activePage == 'Orders',
-        onTap: () {
-          Navigator.pushNamed(context, AppRoutes.orders);
-        },
+        onTap: () => Navigator.pushReplacementNamed(context, AppRoutes.orders),
       ),
       const SizedBox(width: 20),
       _buildNotificationButton(context),
@@ -97,11 +95,11 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (value == _logoutValue) {
             Navigator.pushReplacementNamed(context, AppRoutes.login);
           } else if (value == 'Orders') {
-            Navigator.pushNamed(context, AppRoutes.orders);
+            Navigator.pushReplacementNamed(context, AppRoutes.orders);
           } else if (value == 'Books') {
-            Navigator.pushNamed(context, AppRoutes.books);
+            Navigator.pushReplacementNamed(context, AppRoutes.books);
           } else if (value == 'Home') {
-            Navigator.pushNamed(context, AppRoutes.dashboard);
+            Navigator.pushReplacementNamed(context, AppRoutes.dashboard);
           }
         },
         itemBuilder: (context) => [

@@ -12,9 +12,8 @@ class BooksState {
   });
 
   List<Book> get filteredBooks {
+    final query = searchQuery.trim().toLowerCase();
     return books.where((book) {
-      final query = searchQuery.toLowerCase();
-
       final matchesSearch =
           book.name.toLowerCase().contains(query) ||
           book.author.toLowerCase().contains(query) ||

@@ -7,6 +7,8 @@ import '../../controllers/books/books_state.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/responsive.dart';
 import '../../widgets/admin_app_bar.dart';
+import '../../widgets/books/book_category_badge.dart';
+import '../../widgets/books/books_empty_state.dart';
 import '../../models/book_model.dart';
 
 class BooksPage extends StatelessWidget {
@@ -143,7 +145,7 @@ class _BooksView extends StatelessWidget {
         final books = state.filteredBooks;
 
         if (books.isEmpty) {
-          return _buildEmptyState();
+          return const BooksEmptyState();
         }
 
         return Container(
@@ -188,7 +190,7 @@ class _BooksView extends StatelessWidget {
       cells: [
         DataCell(_bookText(book.name, bold: true)),
         DataCell(_bookText(book.author)),
-        DataCell(_buildCategoryBadge(book.category)),
+        DataCell(BookCategoryBadge(category: book.category)),
         DataCell(_bookText('${book.stock}')),
         DataCell(_bookText('${book.borrowed}')),
         DataCell(_bookText(book.price.toStringAsFixed(2))),
@@ -214,7 +216,6 @@ class _BooksView extends StatelessWidget {
               IconButton(
                 tooltip: 'Edit book',
                 onPressed: () {
-                  debugPrint('EDIT BUTTON CLICKED');
                   Navigator.pushNamed(
                     context,
                     AppRoutes.editBook,
@@ -245,51 +246,7 @@ class _BooksView extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryBadge(String category) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        category,
-        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
-      ),
-    );
-  }
 
-  Widget _buildEmptyState() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: const Column(
-        children: [
-          Icon(
-            Icons.menu_book_outlined,
-            size: 38,
-            color: AppColors.textSecondary,
-          ),
-          SizedBox(height: 12),
-          Text(
-            'No books found',
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: 6),
-          Text(
-            'Try changing your search or category filter.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
-          ),
-        ],
-      ),
-    );
-  }
+
+
 }
